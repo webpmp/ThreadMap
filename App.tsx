@@ -1101,7 +1101,7 @@ export default function App() {
             <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-[9999]"><defs><filter id="chalk-filter" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" result="displaced" /><feGaussianBlur in="displaced" stdDeviation="0.5" /></filter></defs>{drawings.map(d => <path key={d.id} d={pointsToPath(d.points)} stroke={d.color} strokeWidth={d.width} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: d.type === 'chalk' ? 'url(#chalk-filter) drop-shadow(0px 0px 2px rgba(255,255,255,0.4))' : 'none' }} />)}{currentPath.length > 0 && <path d={pointsToPath(currentPath)} stroke={theme === ThemeType.WHITEBOARD ? '#3b82f6' : 'rgba(255,255,255,0.85)'} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: theme === ThemeType.CHALKBOARD ? 'url(#chalk-filter) drop-shadow(0px 0px 2px rgba(255,255,255,0.4))' : 'none' }} />}</svg>
         </div>
         
-        {(theme === ThemeType.WHITEBOARD || theme === ThemeType.CHALKBOARD || layoutMode === 'hierarchy') && (
+        {(theme === ThemeType.WHITEBOARD || theme === ThemeType.CHALKBOARD) && (
           <div className="absolute bottom-6 right-6 flex gap-3 z-50">
             <button 
               onClick={() => setToolMode(toolMode === 'draw' ? 'none' : 'draw')} 

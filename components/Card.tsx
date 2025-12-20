@@ -1,3 +1,4 @@
+
 import React, { useRef, useState, useEffect } from 'react';
 import { CharacterCard, AnchorPos, CustomField, ThemeType, FieldLabels, Connection } from '../types';
 import { RotateCcw, Image as ImageIcon, Save, Trash2, AlertTriangle, BrainCircuit, Loader2, Plus, X, User, Upload, Link, Pencil, Check } from 'lucide-react';
@@ -422,7 +423,7 @@ const Card: React.FC<CardProps> = ({
             <div className={`relative transition-colors flex-none
                 ${isFocused && !card.isFlipped 
                     ? `w-5/12 h-full ${isWhiteboard ? 'border-r border-black/5' : (isChalkboard ? 'border-r-4 border-white/90' : 'border-r-2 border-dashed border-gray-300')}` 
-                    : `h-1/2 w-full ${isWhiteboard ? 'border-b border-black/5' : (isChalkboard ? 'border-b-[3px] border-white/90' : 'border-b-2 border-dashed border-gray-300')}`
+                    : `h-[40%] w-full ${isWhiteboard ? 'border-b border-black/5' : (isChalkboard ? 'border-b-[3px] border-white/90' : 'border-b-2 border-dashed border-gray-300')}`
                 }
                 ${isWhiteboard ? 'bg-yellow-200' : ''}
                 ${isChalkboard ? 'bg-[#222]' : ''}
@@ -451,8 +452,8 @@ const Card: React.FC<CardProps> = ({
             </button>
           </div>
 
-          <div className={`p-6 flex-1 flex flex-col relative ${isWhiteboard ? 'font-sans' : (isChalkboard ? 'font-sans' : 'bg-white font-sans')} ${isFocused ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'}`}>
-            <h3 className={`font-bold text-4xl leading-tight mb-4 truncate ${getTextColor()}`}>{card.name || "Unknown"}</h3>
+          <div className={`p-5 flex-1 flex flex-col relative ${isWhiteboard ? 'font-sans' : (isChalkboard ? 'font-sans' : 'bg-white font-sans')} ${isFocused ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'}`}>
+            <h3 className={`font-bold text-4xl leading-relaxed mb-4 line-clamp-2 ${getTextColor()}`}>{card.name || "Unknown"}</h3>
             <div className={`text-3xl leading-snug flex justify-between mb-6 gap-2 ${getSubTextColor()}`}>
               <span className="whitespace-nowrap">{card.sex || "?"} / {card.age || "?"}</span>
               <span className="truncate flex-1 text-right">{card.location || "Unknown"}</span>
