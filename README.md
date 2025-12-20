@@ -1,7 +1,7 @@
 # ThreadMap 🧶
 <img src="https://github.com/webpmp/webpmp.github.io/blob/master/threadmap-hero.png" alt="ThreadMap Overview" width="100%" height="100%">
 
-**ThreadMap** is a world-class interactive digital murder board and narrative canvas designed for writers, game masters, and creators. It allows you to visualize complex character webs, plot threads, and conceptual relationships in a dynamic, high-fidelity workspace.
+**ThreadMap** is an interactive digital murder board and narrative canvas designed for writers, game masters, and creators. It allows you to visualize complex character webs, plot threads, and conceptual relationships in a dynamic, high-fidelity workspace.
 
 ![ThreadMap Overview](https://img.shields.io/badge/Status-Beta-red)
 ![Gemini API](https://img.shields.io/badge/Powered%20By-Google%20Gemini-blue)
