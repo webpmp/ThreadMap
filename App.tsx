@@ -992,6 +992,10 @@ export default function App() {
                   </button>
               </div>
           </div>
+
+          <footer className="text-center pt-12 pb-6 opacity-30 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
+              © 2025 ThreadMap by Chris Adkins
+          </footer>
         </div>
       </div>
     );
@@ -1101,36 +1105,44 @@ export default function App() {
             <svg className="absolute top-0 left-0 w-full h-full pointer-events-none z-[9999]"><defs><filter id="chalk-filter" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" result="noise" /><feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" result="displaced" /><feGaussianBlur in="displaced" stdDeviation="0.5" /></filter></defs>{drawings.map(d => <path key={d.id} d={pointsToPath(d.points)} stroke={d.color} strokeWidth={d.width} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: d.type === 'chalk' ? 'url(#chalk-filter) drop-shadow(0px 0px 2px rgba(255,255,255,0.4))' : 'none' }} />)}{currentPath.length > 0 && <path d={pointsToPath(currentPath)} stroke={theme === ThemeType.WHITEBOARD ? '#3b82f6' : 'rgba(255,255,255,0.85)'} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: theme === ThemeType.CHALKBOARD ? 'url(#chalk-filter) drop-shadow(0px 0px 2px rgba(255,255,255,0.4))' : 'none' }} />}</svg>
         </div>
         
-        {(theme === ThemeType.WHITEBOARD || theme === ThemeType.CHALKBOARD) && (
-          <div className="absolute bottom-6 right-6 flex gap-3 z-50">
+        <div className="absolute bottom-6 right-6 flex gap-3 z-50">
             <button 
-              onClick={() => setToolMode(toolMode === 'draw' ? 'none' : 'draw')} 
-              className={getToolBtnClass(toolMode === 'draw')}
+                onClick={addCard} 
+                className="p-3 rounded-lg shadow-lg border-2 bg-red-600 border-red-700 text-white transition-all hover:bg-red-700 flex items-center justify-center"
+                title="Add Card"
             >
-              {theme === ThemeType.CHALKBOARD && layoutMode !== 'hierarchy' ? (
-                <div className="w-8 h-8 flex items-center justify-center transform -rotate-45">
-                  <div className="w-2 h-8 bg-white rounded-sm shadow-sm" />
-                </div>
-              ) : (
-                <PenTool size={24} className={(theme === ThemeType.WHITEBOARD || layoutMode === 'hierarchy') && toolMode === 'draw' ? 'text-white' : 'text-blue-500'} />
-              )}
+                <Plus size={24} />
             </button>
-            <button 
-              onClick={() => { setToolMode(toolMode === 'erase' ? 'none' : 'erase'); setIsErasing(false); }} 
-              className={getToolBtnClass(toolMode === 'erase')}
-            >
-              <Eraser size={24} className={(theme === ThemeType.WHITEBOARD || layoutMode === 'hierarchy') && toolMode === 'erase' ? 'text-white' : 'text-gray-500'} />
-            </button>
-            <button 
-              onClick={() => setShowClearDrawingsConfirm(true)} 
-              className={getToolBtnClass(false)}
-            >
-              <Trash2 size={24} className="text-red-500" />
-            </button>
-          </div>
-        )}
+            {(theme === ThemeType.WHITEBOARD || theme === ThemeType.CHALKBOARD) && (
+              <>
+                <button 
+                  onClick={() => setToolMode(toolMode === 'draw' ? 'none' : 'draw')} 
+                  className={getToolBtnClass(toolMode === 'draw')}
+                >
+                  {theme === ThemeType.CHALKBOARD && layoutMode !== 'hierarchy' ? (
+                    <div className="w-8 h-8 flex items-center justify-center transform -rotate-45">
+                      <div className="w-2 h-8 bg-white rounded-sm shadow-sm" />
+                    </div>
+                  ) : (
+                    <PenTool size={24} className={(theme === ThemeType.WHITEBOARD || layoutMode === 'hierarchy') && toolMode === 'draw' ? 'text-white' : 'text-blue-500'} />
+                  )}
+                </button>
+                <button 
+                  onClick={() => { setToolMode(toolMode === 'erase' ? 'none' : 'erase'); setIsErasing(false); }} 
+                  className={getToolBtnClass(toolMode === 'erase')}
+                >
+                  <Eraser size={24} className={(theme === ThemeType.WHITEBOARD || layoutMode === 'hierarchy') && toolMode === 'erase' ? 'text-white' : 'text-gray-500'} />
+                </button>
+                <button 
+                  onClick={() => setShowClearDrawingsConfirm(true)} 
+                  className={getToolBtnClass(false)}
+                >
+                  <Trash2 size={24} className="text-red-500" />
+                </button>
+              </>
+            )}
+        </div>
 
-        <div className="absolute bottom-6 left-6 flex flex-col gap-2 z-50"><button onClick={addCard} className="bg-red-600 text-white p-4 rounded-full shadow-lg"><Plus size={24} /></button></div>
         {showClearDrawingsConfirm && <div className="absolute inset-0 z-[110] bg-black/50 flex items-center justify-center"><div className="bg-white p-6 rounded-lg text-gray-900"><h4 className="font-bold mb-2">Clear Drawings?</h4><div className="flex gap-3 mt-4"><button onClick={() => setShowClearDrawingsConfirm(false)} className="px-4 py-2 border rounded">Cancel</button><button onClick={() => { setDrawings([]); setShowClearDrawingsConfirm(false); }} className="px-4 py-2 bg-red-600 text-white rounded">Clear</button></div></div></div>}
         {editingConnectionId && (() => {
            const conn = connections.find(c => c.id === editingConnectionId); if (!conn) return null;
@@ -1156,7 +1168,7 @@ export default function App() {
                     <span className="w-8 h-8 bg-red-600/10 rounded-xl flex items-center justify-center text-sm font-black text-red-600 shrink-0 border border-red-200">1</span>
                     <div className="space-y-1">
                       <strong className="text-lg block">Pin Characters/Ideas</strong>
-                      <span className="text-gray-500">Use the red <Plus size={14} className="inline mx-0.5" /> button in the bottom left to add to your board.</span>
+                      <span className="text-gray-500">Use the red <Plus size={14} className="inline mx-0.5" /> button in the bottom right to add to your board.</span>
                     </div>
                   </li>
                   <li className="flex gap-5">
@@ -1183,6 +1195,15 @@ export default function App() {
             </div>
           </div>
         )}
+
+        <div className={`absolute bottom-2 left-6 text-[10px] font-black uppercase tracking-[0.2em] pointer-events-none select-none z-50 transition-colors duration-300 ${
+          theme === ThemeType.CORKBOARD ? 'text-stone-900/40' : 
+          theme === ThemeType.WHITEBOARD ? 'text-slate-900/30' : 
+          theme === ThemeType.CHALKBOARD ? 'text-gray-400/50' : 
+          'text-white/20'
+        }`}>
+          © 2025 ThreadMap by Chris Adkins
+        </div>
       </main>
     </div>
   );
